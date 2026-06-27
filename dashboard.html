@@ -1,15 +1,72 @@
 <!doctype html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dashboard</title>
-
+    <title>Dashboard - لوحة التحكم</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body></body>
+
+  <body class="page-dashboard">
+    <nav class="navbar">
+      <ul class="navbar__menu">
+        <li><a href="#" class="navbar__link">منتجات تخطف الأنظار</a></li>
+        <li><a href="#" class="navbar__link">خدمات تسحق المنافسين</a></li>
+        <li><a href="#" class="navbar__link">سر تفوقنا</a></li>
+        <li><a href="#" class="navbar__link">اصنع هويتك الآن</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="hero__overlay"></div>
+        <video class="hero__video" autoplay loop playsinline muted>
+          <source src="videos/Hero_Dashbord_video.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hero__curtain">
+          <h2 class="hero-curtain__title">
+            "لا تقبل بالعادي..<br />
+            اطبع تميزك وخلي الكل يشوفك! "
+          </h2>
+        </div>
+      </section>
+      <div class="hero__content">
+        <h1 class="hero__title">مطبعة الاتزان</h1>
+        <p class="hero__subtitle">خطوتك الأولى لاكتساح السوق</p>
+      </div>
+      <section class="services-grid">
+        <div class="service-card service-card--one">
+          <div class="service-card__overlay">
+            <h3 class="overlay__title">طباعة كروت شخصية</h3>
+            <p class="overlay__details">السعر: 15,000 دينار / 100 كارت</p>
+            <p class="overlay__details">الألوان: أسود، ذهبي، فضي</p>
+            <button class="overlay__btn">اطلب الآن</button>
+          </div>
+        </div>
+
+        <div class="service-card service-card--two">
+          <div class="service-card__overlay">
+            <h3 class="overlay__title">بوسترات إعلانية</h3>
+            <p class="overlay__details">السعر: 25,000 دينار / للقطعة</p>
+            <p class="overlay__details">الألوان: طباعة ملونة (Full Color)</p>
+            <button class="overlay__btn">اطلب الآن</button>
+          </div>
+        </div>
+
+        <div class="service-card service-card--three">
+          <div class="service-card__overlay">
+            <h3 class="overlay__title">باكج الهوية البصرية</h3>
+            <p class="overlay__details">السعر: يبدأ من 150,000 دينار</p>
+            <p class="overlay__details">الألوان: حسب تصميم الشعار</p>
+            <button class="overlay__btn">اطلب الآن</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>

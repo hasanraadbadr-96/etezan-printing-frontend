@@ -1,210 +1,332 @@
-.body_login {
-  font-family: "Reem Kufi Fun", sans-serif; /* نحدد الخط العام */
-  background-color: rgb(255, 236, 214); /* نخلي خلفية الصفحة سوداء */
-  background-image: linear-gradient(#fddbbe, #ffecdf);
-  margin: 0; /* نشيل المارجن الافتراضي */
-  padding: 0; /* نشيل البادنك الافتراضي */
-
-  display: flex; /* نفعل flex */
-  justify-content: center; /* نوسّط افقي */
-  align-items: center; /* نوسّط عمودي */
-
-  min-height: 100vh; /* نخلي البودي ياخذ كل الشاشة */
+/* ==================================================
+   الإعدادات العامة (Reset)
+   ================================================== */
+* {
+  margin: 0; /* تصفير المارجن حتى الشغل يترتب */
+  padding: 0; /* تصفير البادنك لضبط المسافات */
+  box-sizing: border-box; /* حساب العرض والارتفاع بدقة */
 }
 
-.login-container {
-  display: flex; /* نخلي العناصر تصف يم بعض */
-
-  align-items: center; /* نوسّط العناصر عمودياً */
-  justify-content: space-between; /* نوزع العناصر */
-
-  width: 700px; /* عرض الكونتينر */
-  min-height: 400px; /* اقل ارتفاع */
-
-  padding: 20px; /* مسافة داخلية */
-
-  background-color: white; /* خلفية بيضة */
-
-  border-radius: 8px; /* تدوير الحواف */
-
-  overflow: hidden; /* اي عنصر يطلع برا ينقص */
+/* ==================================================
+   صفحة تسجيل الدخول (Login Page)
+   ================================================== */
+.page-login {
+  font-family: "Reem Kufi Fun", sans-serif; /* الخط الأساسي */
+  background-color: rgb(255, 236, 214); /* لون الخلفية احتياط */
+  background-image: linear-gradient(#fddbbe, #ffecdf); /* تدرج لوني ناعم */
+  display: flex; /* ترتيب العناصر */
+  justify-content: center; /* توسيط أفقي */
+  align-items: center; /* توسيط عمودي */
+  min-height: 100vh; /* الصفحة تاخذ طول الشاشة */
 }
 
-.image-container {
+.auth-card {
+  display: flex; /* ترتيب الفورم والصورة بصف بعض */
+  align-items: center; /* توسيط العناصر */
+  justify-content: space-between; /* توزيع المسافات */
+  width: 700px; /* عرض ثابت للبطاقة */
+  min-height: 400px; /* أقل ارتفاع */
+  padding: 20px; /* فراغات داخلية */
+  background-color: white; /* خلفية بيضاء للبطاقة */
+  border-radius: 8px; /* تدوير الزوايا */
+  overflow: hidden; /* إخفاء الزوائد */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+}
+
+.auth-card__branding {
   width: 300px; /* عرض قسم الصورة */
-
   height: 460px; /* ارتفاع قسم الصورة */
-
-  display: flex; /* نفعل flex */
-
-  justify-content: center; /* نوسّط افقي */
-
-  align-items: center; /* نوسّط عمودي */
-
-  background-image: linear-gradient(#ec7f25, #f09951); /* تدرج برتقالي */
+  display: flex; /* ترتيب محتوى الصورة */
+  justify-content: center; /* توسيط الصورة */
+  align-items: center; /* توسيط الصورة */
+  background-image: linear-gradient(#ec7f25, #f09951); /* لون الخلفية */
+  border-radius: 6px; /* تدوير الزوايا */
 }
 
-.image {
-  width: 250px; /* عرض الصورة الأصلي */
-  height: 250px; /* ارتفاع الصورة الأصلي */
-  background-image: url("../images/Line.png");
-  /* 🔥 نستخدم contain بدلاً من cover لضمان ظهور الصورة كاملة بدون قطع */
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  /* 🔥 أضفنا الحركة هنا لتعمل في كل مكان */
-  transition: all 4s ease-in-out;
+.auth-card__logo {
+  width: 250px; /* عرض اللوغو */
+  height: 250px; /* ارتفاع اللوغو */
+  background-image: url("../images/Line.png"); /* مسار الصورة */
+  background-size: contain; /* احتواء الصورة */
+  background-position: center; /* توسيط الصورة */
+  background-repeat: no-repeat; /* منع التكرار */
+  transition: all 3s ease-in-out; /* حركة ناعمة 3 ثواني */
 }
 
-/* 🔥 تأثير الـ hover عند وضع الماوس على الصورة */
-.image:hover {
-  transform: scale(2.1); /* تكبير الصورة بنسبة 10% بحركة ناعمة جداً */
-  /* أو يمكنك استخدام تقليل العرض والارتفاع مثل فكرتك السابقة: */
-  /* width: 180px; */
-  /* height: 180px; */
+/* تأثير الحركة عند الماوس */
+.auth-card__logo:hover {
+  transform: scale(1.5); /* تكبير عند التحويم */
 }
 
-.form-container {
-  display: flex; /* نفعل flex */
+.auth-form {
+  display: flex; /* فليكس للفورم */
+  flex-direction: column; /* ترتيب العناصر عمودي */
+  justify-content: center; /* توسيط العناصر */
+  align-items: center; /* توسيط العناصر */
+  gap: 20px; /* مسافة بين العناصر */
+  width: 300px; /* عرض الفورم */
+}
 
+.auth-form__title {
+  margin: 0; /* مسح المارجن */
+  font-size: 28px; /* حجم الخط */
+  color: black; /* لون العنوان */
+  text-align: center; /* محاذاة النص */
+}
+
+.auth-form__subtitle {
+  margin: 0; /* مسح المارجن */
+  font-size: 18px; /* حجم الخط */
+  color: #b5cfdb; /* لون السمائي */
+  text-align: center; /* محاذاة النص */
+}
+
+.form-input {
+  width: 100%; /* عرض كامل */
+  padding: 12px; /* مسافة داخلية */
+  border: 1px solid #fcbc88; /* حدود ملونة */
+  border-radius: 6px; /* زوايا مدورة */
+  outline: none; /* إزالة خط المتصفح */
+  font-family: inherit; /* استخدام خط الصفحة */
+}
+
+.btn--primary {
+  width: 100%; /* عرض الزر كامل */
+  padding: 12px; /* مسافة داخلية */
+  border: none; /* إزالة الحدود */
+  border-radius: 6px; /* زوايا مدورة */
+  background-image: linear-gradient(#ec7f25, #ffaa65); /* تدرج لوني */
+  color: rgb(0, 0, 0); /* لون النص */
+  cursor: pointer; /* شكل الماوس */
+  font-family: inherit; /* نوع الخط */
+  font-size: 16px; /* حجم الخط */
+  transition: all 3s ease-in-out; /* حركة ناعمة */
+}
+
+.btn--primary:hover {
+  width: 50%; /* تصغير الزر عند التحويم */
+}
+
+/* ==================================================
+   لوحة التحكم (Dashboard)
+   ================================================== */
+.page-dashboard {
+  font-family: "Reem Kufi Fun", sans-serif; /* الخط */
+  display: flex; /* ترتيب الصفحة */
+  flex-direction: column; /* ترتيب عمودي */
+  min-height: 100vh; /* طول الشاشة */
+  background-color: #f9f9f9; /* لون الخلفية */
+}
+
+.navbar {
+  display: flex; /* ترتيب العناصر */
+  justify-content: center; /* توسيط */
+  align-items: center; /* توسيط عمودي */
+  height: 70px; /* ارتفاع النافبار */
+  width: 100%; /* عرض كامل */
+  padding: 0 30px; /* هوامش جانبية */
+  background-color: #ec7f25; /* لون الخلفية */
+  border-bottom: #e0e0e0 solid 1px; /* خط سفلي */
+}
+
+.navbar__menu {
+  display: flex; /* ترتيب الروابط */
+  gap: 30px; /* مسافة بين الروابط */
+  list-style: none; /* إزالة النقاط */
+}
+
+.navbar__link {
+  color: white; /* لون النص */
+  text-decoration: none; /* إزالة خط الرابط */
+  font-size: 20px; /* حجم الخط */
+  transition: opacity 0.3s ease; /* حركة الشفافية */
+}
+
+.navbar__link:hover {
+  opacity: 0.8; /* تقليل الشفافية عند التحويم */
+}
+
+.hero {
+  position: relative; /* موقع نسبي */
+  width: 100%; /* عرض كامل */
+  height: 60vh; /* ارتفاع 60% */
+  display: flex; /* فليكس */
+  justify-content: center; /* توسيط */
+  align-items: center; /* توسيط */
+  overflow: hidden; /* قص الزوائد */
+}
+
+.hero__video {
+  position: absolute; /* موقع مطلق */
+  top: 0; /* من الأعلى */
+  left: 0; /* من اليسار */
+  width: 100%; /* عرض كامل */
+  height: 100%; /* ارتفاع كامل */
+  object-fit: cover; /* تغطية المساحة */
+  z-index: -2; /* تحت كل شي */
+}
+
+.hero__overlay {
+  position: absolute; /* موقع مطلق */
+  top: 0; /* من الأعلى */
+  left: 0; /* من اليسار */
+  width: 100%; /* عرض كامل */
+  height: 100%; /* ارتفاع كامل */
+  background: rgba(255, 255, 255, 0.4); /* طبقة شفافة */
+  z-index: -1; /* خلف المحتوى */
+}
+
+.hero__content {
+  display: flex; /* فليكس للمحتوى */
+  align-items: center; /* توسيط */
+  gap: 30px; /* مسافة */
+  z-index: 1; /* فوق الطبقة */
+}
+
+.hero__title {
+  color: #111111; /* لون العنوان */
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8); /* ظل النص */
+  line-height: 1.3; /* المسافة بين الأسطر */
+}
+
+/* تصميم الستارة الجانبية مال الفيديو */
+.hero__curtain {
+  position: absolute;
+  top: 0;
+  right: 0; /* تبدي من اليمين */
+  width: 100%; /* 👈 هنا السر! خليناها تاخذ العرض بالكامل */
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* هسه صارت شفافة بنسبة 70% */
+  color: white;
+  display: flex;
   flex-direction: column;
-  /* نخلي العناصر تحت بعض */
-
   justify-content: center;
-  /* نوسّط عمودياً */
-
   align-items: center;
-  /* نوسّط افقياً */
-
-  gap: 20px;
-  /* مسافة بين العناصر */
-
-  width: 300px;
-  /* عرض الفورم */
-}
-
-.title {
-  margin: 0;
-  /* نشيل المارجن الافتراضي */
-
-  font-size: 28px;
-  /* حجم الخط */
-
-  color: black;
-  /* لون الخط */
-
+  padding: 20px;
   text-align: center;
-  /* النص بالنص */
+  z-index: 10; /* نخليها فوك الفيديو وكلشي */
+
+  /* هنا نخفيها برا الشاشة من جهة اليمين */
+  transform: translateX(100%);
+  transition: transform 0.6s ease-in-out; /* حركة الدخول */
 }
 
-.title-secondary {
-  margin: 0;
-  /* نشيل المارجن */
+/* الأمر اللي يدخل الستارة من تخلي الماوس على سكشن الفيديو */
+.hero:hover .hero__curtain {
+  transform: translateX(0); /* ترجع تدخل للشاشة */
+}
 
+/* ترتيب الخطوط داخل الستارة */
+.hero-curtain__title {
+  font-size: 26px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+.hero-curtain__text {
   font-size: 18px;
-  /* حجم الخط */
-
-  color: #b5cfdb;
-  /* اللون البرتقالي */
-
-  text-align: center;
-  /* النص بالنص */
+  margin-bottom: 10px;
+}
+.services-grid {
+  display: grid; /* توزيع الكريد */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  ); /* توزيع ديناميكي */
+  gap: 30px; /* مسافات */
+  padding: 60px 20px; /* حشوة */
+  width: 100%; /* عرض كامل */
+  max-width: 1200px; /* حد أقصى */
+  margin: 0 auto; /* توسيط */
 }
 
-.input-field {
-  width: 100%;
-  /* ياخذ كل العرض */
-
-  padding: 12px;
-  /* مسافة داخلية */
-
-  border: 1px solid #fcbc88;
-  /* لون البوردر */
-
-  border-radius: 6px;
-  /* تدوير الحواف */
-
-  outline: none;
-  /* نشيل الخط الأزرك */
-
-  font-family: inherit;
-  /* ياخذ نفس خط الصفحة */
-}
-
-.button-primary {
-  width: 100%;
-  /* ياخذ كل العرض */
-
-  padding: 12px;
-  /* مسافة داخلية */
-
-  border: none;
-  /* نشيل البوردر */
-
-  border-radius: 6px;
-  /* تدوير الحواف */
-
-  background-image: linear-gradient(#ec7f25, #ffaa65);
-  /* لون الزر */
-
-  color: rgb(0, 0, 0);
-  /* لون النص */
-
+/* الكلاس الأساسي للكارد (عدلناه شوية) */
+.service-card {
+  position: relative; /* 👈 ضفنا هذي حتى الستارة تصير بداخل الكارد وما تطلع بره */
+  overflow: hidden; /* 👈 هذي تقص أي شي يطلع بره حواف الكارد، ضرورية لحركة الستارة */
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
   cursor: pointer;
-  /* يخلي شكل الماوس يد */
+}
 
-  font-family: inherit;
-  /* نفس الخط */
+/* حركة الكارد نفسه يصعد ليطوك */
+.service-card:hover {
+  transform: translateY(-10px);
+}
 
+/* ==================================================
+   تصميم الستارة البرتقالية (Overlay)
+   ================================================== */
+.service-card__overlay {
+  position: absolute; /* نطوفها فوك صورة الكارد */
+  bottom: 0; /* نلزگها من جوة */
+  left: 0;
+  width: 100%; /* تاخذ عرض الكارد كله */
+  height: 100%; /* تاخذ طول الكارد كله (تكدر تخليها 70% اذا ماتريدها تغطي الصورة كلها) */
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.5
+  ); /* 👈 لون برتقالي شفاف شوية حتى تطلع احترافية */
+  color: white; /* لون الكتابة أبيض */
+  display: flex; /* نرتب الكلام بداخلها */
+  flex-direction: column; /* نصفطهم واحد جوة الثاني */
+  justify-content: center; /* نوسّطهم عمودياً */
+  align-items: center; /* نوسّطهم أفقياً */
+  padding: 20px;
+  transform: translateY(
+    100%
+  ); /* 👈 السر هنا: نزلناها ليجوة خارج الكارد حتى تختفي */
+  transition: transform 0.5s ease-in-out; /* حركة صعود الستارة ناعمة */
+}
+
+/* 👈 الأمر اللي يخلي الستارة تصعد من توكف الماوس على الكارد */
+.service-card:hover .service-card__overlay {
+  transform: translateY(0); /* نرجعها لمكانها الطبيعي (صفر) فتبين وكأنها تصعد */
+}
+
+/* تنسيقات الكلام بداخل الستارة */
+.overlay__title {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.overlay__details {
   font-size: 16px;
-  /* حجم الخط */
-
-  /* حركة ناعمة */
+  margin-bottom: 8px;
+  line-height: 1.5; /* مسافة بين الأسطر */
 }
 
-.width-demo-button {
-  /* نضيف كلاس خاص لزر الارسال عشان نطبق عليه حركة العرض * / */
-  transition-property: width; /* نحدد انو الحركة بس على العرض */
-  transition: 3s; /* مدة الحركة 0.3 ثانية */
-  background-color: #111111; /* يتغير لون الزر */
+.overlay__btn {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background-color: white;
+  color: #ec7f25;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-.width-demo-button:hover {
-  /* لما يوقف عليه * / */
-  width: 50%; /* لما يوقف عليه ينقص  العرض */
+.overlay__btn:hover {
+  background-color: #fddbbe; /* لون يصير فاتح من توكف عليه الماوس */
+}
+/* الكلاسات الفرعية (كل كارد ياخذ صورته الخاصة) */
+.service-card--one {
+  background-image: url("../images/ArabFont.jpg");
 }
 
-@media screen and (max-width: 600px) {
-  .login-container {
-    flex-direction: column;
-    /* نخلي العناصر تحت بعض بالموبايل */
+.service-card--two {
+  background-image: url("../images/pngwing.com.png");
+}
 
-    width: 100%;
-    /* عرض مرن */
-
-    gap: 20px;
-    /* مسافة بين العناصر */
-  }
-
-  .image-container {
-    width: 100%;
-    /* الصورة تاخذ العرض الكامل */
-
-    height: 250px;
-    /* نقلل الارتفاع */
-  }
-
-  .image {
-    width: 160px;
-    /* نصغر الصورة */
-
-    height: 160px;
-    /* نصغر الصورة */
-  }
-
-  .form-container {
-    width: 100%;
-    /* الفورم ياخذ العرض الكامل */
-  }
+.service-card--three {
+  background-image: url("../images/WomenAndAlbum.jpg");
 }

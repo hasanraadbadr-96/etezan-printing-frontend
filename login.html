@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login</title>
+    <title>تسجيل الدخول - اصنع هويتك</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun&display=swap"
       rel="stylesheet"
@@ -12,31 +12,21 @@
     <script src="JavaScript/Login.js" defer></script>
   </head>
 
-  <body class="body_login">
+  <body class="page-login">
     <main>
-      <div class="login-container">
-        <form class="form-container">
-          <h3 class="title">مطبعة الاتزان</h3>
-
-          <h4 class="title-secondary">نورتونا</h4>
-
-          <input type="text" placeholder="اسم المستخدم" class="input-field" />
-          <input
-            type="password"
-            placeholder="كلمة المرور"
-            class="input-field"
-          />
-          <button
-            type="submit"
-            id="myBtn"
-            class="button-primary width-demo-button"
-          >
-            متابعة
+      <div class="auth-card">
+        <form class="auth-form">
+          <h3>مطبعة الاتزان</h3>
+          <h4 class="auth-form__subtitle">خطوتك الأولى لاكتساح السوق</h4>
+          <input type="text" placeholder="اسم المستخدم" class="form-input" />
+          <input type="password" placeholder="كلمة المرور" class="form-input" />
+          <button type="submit" id="submit-btn" class="btn--primary">
+            ابدأ رحلة التفوق
           </button>
         </form>
 
-        <div class="image-container">
-          <div class="image" id="myLion"></div>
+        <div class="auth-card__branding">
+          <div class="auth-card__logo" id="login-logo"></div>
         </div>
       </div>
     </main>

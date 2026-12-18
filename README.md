@@ -1,25 +1,18 @@
-# Etezan Printing Frontend
+# Etezan Printing · Arabic Web Interface
 
-Frontend interface for a printing management system.
+**HTML · CSS · JavaScript · Right-to-left layout**
 
-## Features
+An Arabic interface for a print shop. Customers can browse business cards, advertising posters and brand identity packages, compare prices in Iraqi dinars and find the order action for each product.
 
-* Login page
-* Dashboard UI
-* Arabic RTL support
-* Clean modern design
+## Preview locally
 
-## Pages
+Download the repository and keep the original directory structure. Open either HTML file in a browser to inspect the interface.
 
-* login.html
-* dashboard.html
+| Page | What to review |
+| --- | --- |
+| [login.html](./login.html) | Login form and Arabic layout |
+| [dashboard.html](./dashboard.html) | Product cards, prices, available options and calls to action |
 
-## Tech
+These pages demonstrate the frontend. The login form alone does not establish server-side authentication.
 
-* HTML
-* CSS
-* JavaScript
-
-## Author
-
-Hasan Raad Badr
+**Hasan Raad Badr**
